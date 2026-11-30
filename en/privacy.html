@@ -5,13 +5,13 @@ main{max-width:760px;margin:0 auto;padding:32px 20px 64px}nav{display:flex;gap:1
 a{color:var(--acc)}h1{font-size:28px;line-height:1.3}h2{font-size:19px;margin-top:2em}table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}
 th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}code{font-size:13px;word-break:break-all}blockquote{display:none}
 .hero{padding:24px 0}.hero p{color:var(--muted);font-size:18px}.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.btns a{padding:10px 18px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}</style><body><main><nav><a href="../en/index.html">Inkover</a><a href="../en/support.html">Support</a><a href="../en/privacy.html">Privacy</a><a href="../index.html">한국어</a></nav><h1>Inkover Privacy Policy</h1>
-<p>Effective date: November 17, 2026<br />
+<p>Effective date: November 17, 2026 (updated November 30, 2026 — added Google Drive connection)<br />
 Operator: Eunsang Lee (Inkover) · Contact: kj998777@gmail.com</p>
 <h2>In short</h2>
 <p>Inkover has <strong>no accounts, no servers, and no analytics or crash reporting.</strong>
 Your PDFs, ink and recordings are stored only <strong>on your device</strong> and in <strong>a cloud folder you choose yourself</strong>.</p>
 <h2>1. Information we collect</h2>
-<p>None. The operator receives no personal information.</p>
+<p>None. The operator receives no personal information. There are no Inkover accounts; you sign in with Google only if you turn on the Google Drive connection (section 3).</p>
 <ul>
 <li>There is no sign-up or sign-in.</li>
 <li>There are no ads, analytics tools, or crash reports.</li>
@@ -29,11 +29,19 @@ Your PDFs, ink and recordings are stored only <strong>on your device</strong> an
 <p>The app connects to the internet only in these cases:</p>
 <ol>
 <li><strong>Update check (Mac only)</strong> — downloads version information and updates from GitHub. No data is sent by the app; GitHub may see your IP address as with any download.</li>
-<li><strong>A cloud folder you choose</strong> — if you turn on sync, backup or import and pick a folder (iCloud Drive, Google Drive, Dropbox…), the app reads and writes files in that folder. Uploading is done by that cloud provider's app under its own privacy policy. Inkover never signs in to your cloud account.</li>
+<li><strong>A cloud folder you choose</strong> — if you turn on sync, backup or import and pick a folder (iCloud Drive, Google Drive, Dropbox…), the app reads and writes files in that folder. Uploading is done by that cloud provider's app under its own privacy policy.</li>
+<li><strong>Direct Google Drive connection (iPad, only if you turn it on)</strong> — when you tap Import › Google Drive and sign in with Google, the app accesses your Google Drive <strong>read-only</strong> (<code>drive.readonly</code>) to show your files and folders, and downloads only the files you choose. It also receives your Google account email address (<code>email</code>) to show which account is connected.
+   <ul>
+   <li>The app never edits, deletes or uploads files in your Drive.</li>
+   <li>The sign-in token (refresh token) and email address are stored <strong>only in that device's Keychain</strong>. There is no Inkover server; nothing is sent to the operator, used for ads, or shared with anyone.</li>
+   <li>The app talks only to Google's servers (<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>www.googleapis.com</code>), under Google's privacy policy.</li>
+   <li>Inkover's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+   <li>To disconnect, tap your account in the same menu and choose to disconnect (this deletes the token from the device and revokes access at Google), or remove Inkover any time in your Google Account › Security › Third-party apps &amp; services. Documents you already imported stay on the device.</li>
+   </ul></li>
 <li><strong>Printing (Mac)</strong> — talks to the printer you choose through macOS printing.</li>
 <li><strong>App Store purchases (iPad)</strong> — see section 4.</li>
 </ol>
-<p>The iPad app does not otherwise connect to the internet. Text recognition and transcription run on the device.</p>
+<p>The iPad app does not otherwise connect to the internet (other than the Google Drive connection above, if you turn it on). Text recognition and transcription run on the device.</p>
 <h2>4. In-app purchases and free trial (iPad)</h2>
 <ul>
 <li>Payments are handled entirely by <strong>Apple (App Store)</strong>. Neither the app nor the operator receives your payment details.</li>
@@ -81,6 +89,7 @@ Your PDFs, ink and recordings are stored only <strong>on your device</strong> an
 <li><strong>iPad:</strong> deleting the app removes its folder (PDFs, ink, recordings). Export or back up anything you need first.</li>
 <li><strong>Mac:</strong> delete <code>~/Library/Application Support/ClassPDF</code> to remove all ink and settings.</li>
 <li>Copies in a sync or backup folder are removed from that cloud folder directly.</li>
+<li>Google Drive connection: disconnecting in the app (or deleting the app) removes the stored sign-in token and email address from the device.</li>
 </ul>
 <h2>8. Changes</h2>
 <p>If this policy changes, we'll update this page with the date and what changed.</p>
