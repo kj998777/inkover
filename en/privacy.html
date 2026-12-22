@@ -8,7 +8,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-ali
 <p>Effective date: November 17, 2026 (updated December 11, 2026 — added Live class · November 30, 2026 — added Google Drive connection)<br />
 Operator: Eunsang Lee (Inkover) · Contact: kj998777@gmail.com</p>
 <h2>In short</h2>
-<p>Inkover has <strong>no accounts, no servers, and no analytics or crash reporting.</strong>
+<p>Inkover has <strong>no accounts, no analytics and no crash reporting, and its only server is the one that connects two devices for a live class.</strong>
 Your PDFs, ink and recordings are stored only <strong>on your device</strong> and in <strong>a cloud folder you choose yourself</strong>.
 Only when you use <strong>Live class</strong> do video, audio and ink travel directly to the other person's device; the operator never receives or stores them (section 3).</p>
 <h2>1. Information we collect</h2>
@@ -44,10 +44,10 @@ Only when you use <strong>Live class</strong> do video, audio and ink travel dir
 <li><strong>Live class (only when you open or join a room)</strong> — for 1-on-1 video and shared ink:
    <ul>
    <li><strong>Video, audio, ink and the class PDF</strong> go <strong>directly</strong> between the two devices (WebRTC, encrypted in transit). If a network blocks direct connections, they pass through <strong>Cloudflare</strong>'s relay (TURN) servers — still encrypted, and not stored.</li>
-   <li>So the two devices can find each other, the <strong>room number, a temporary random device tag and connection details (network address candidates)</strong> are exchanged through <strong>Supabase</strong>'s realtime service (<code>supabase.co</code>). No names, accounts or document contents are sent.</li>
-   <li>The app contacts the same Supabase address once to get a temporary relay key that expires after a few hours.</li>
+   <li>To connect the two devices, the <strong>room number, the name the student types and connection details (network address candidates)</strong> pass through Inkover's connection server (<code>inkover-room.kj998777.workers.dev</code>, running on <strong>Cloudflare</strong>). The name is only shown to the teacher so they can tap Let in; it is not stored, and no video, audio or document is sent before the teacher lets the student in. No accounts or document contents are sent.</li>
+   <li>The server keeps only a value that verifies the room's owner (a one-way hash of a random key on the device), a reconnection check (12 hours) and a temporary relay key (4 hours). Records of rooms not opened for 180 days are deleted. To block excessive connections, it counts connections against an unrecognizable form of the IP address for about a day.</li>
    <li>Students without the app open the join page at <code>kj998777.github.io</code> (GitHub Pages), which communicates only in the same way.</li>
-   <li>Like any internet connection, these companies (Supabase, Cloudflare, GitHub) can see your device's IP address, under their own privacy policies. The operator never receives class content (video, audio, ink or documents).</li>
+   <li>Like any internet connection, these companies (Cloudflare, GitHub) can see your device's IP address, under their own privacy policies. The operator never receives class content (video, audio, ink or documents).</li>
    <li>The time and data used by live classes on this device (last 300) are kept <strong>on the device only</strong> to show usage.</li>
    </ul></li>
 </ol>
